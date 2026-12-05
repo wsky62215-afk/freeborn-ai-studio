@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freeborn AI Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090b12;color:#fff;
+ font-family:Arial,sans-serif;padding:20px;
+}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:bold;color:#a78bfa}
+.tag{font-size:11px;color:#999;margin-top:5px}
+.status{background:#17291f;color:#65e99a;padding:8px 12px;border-radius:20px;font-size:11px}
+.hero{margin:38px 0 25px}
+h1{font-size:30px;margin:0 0 10px}
+.hero p{color:#999;line-height:1.6;font-size:14px}
+.card{
+ background:#141824;border:1px solid #292e3c;
+ border-radius:16px;padding:18px;margin-bottom:18px;
+}
+h3{font-size:16px;margin:0 0 15px}
+label{display:block;color:#aaa;font-size:12px;margin:15px 0 8px}
+textarea,select{
+ width:100%;background:#090d17;color:white;
+ border:1px solid #343b4d;border-radius:10px;
+ padding:14px;font-size:14px;outline:none;
+}
+textarea{height:125px;resize:vertical}
+button{
+ border:0;border-radius:10px;padding:14px;
+ font-size:14px;font-weight:bold;cursor:pointer;
+}
+.primary{width:100%;background:#8057ee;color:white;margin-top:15px}
+.secondary{background:#292e3c;color:white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.feature{
+ background:#1c2130;border-radius:12px;padding:15px;
+}
+.feature strong{display:block;margin:8px 0;font-size:14px}
+.feature small{color:#999;font-size:11px;line-height:1.5}
+.scene{
+ background:#1c2130;border:1px solid #343b4d;
+ padding:14px;border-radius:12px;margin:12px 0;
+}
+.scene h4{margin:0 0 8px;color:#bca5ff}
+.scene p{font-size:13px;color:#bbb;line-height:1.5}
+footer{text-align:center;color:#666;font-size:11px;padding:25px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="logo">FREEBORN AI</div>
+  <div class="tag">YOUR PERSONAL FILM STUDIO</div>
+ </div>
+ <div class="status">● Studio Online</div>
+</header>
+
+<section class="hero">
+ <h1>Bring Your Stories<br>To Life.</h1>
+ <p>Create stories, build characters and prepare cinematic scenes with your personal AI filmmaking studio.</p>
+</section>
+
+<div class="card">
+ <h3>🎬 Create a New Movie</h3>
+
+ <label>What is your movie about?</label>
+ <textarea id="idea" placeholder="Describe your story here..."></textarea>
+
+ <label>Movie style</label>
+ <select id="style">
+  <option>Cinematic 3D Animation</option>
+  <option>Realistic Movie</option>
+  <option>Anime</option>
+  <option>Cartoon Animation</option>
+ </select>
+
+ <label>Video format</label>
+ <select id="format">
+  <option>16:9 - YouTube</option>
+  <option>9:16 - TikTok / Shorts</option>
+  <option>1:1 - Square</option>
+ </select>
+
+ <button class="primary" onclick="createScenes()">✦ Create Storyboard</button>
+</div>
+
+<div class="card">
+ <h3>✨ Your Creative Tools</h3>
+ <div class="grid">
+  <div class="feature">
+   📖
+   <strong>Story Writer</strong>
+   <small>Develop movie ideas and scripts.</small>
+  </div>
+  <div class="feature">
+   👤
+   <strong>Characters</strong>
+   <small>Plan your movie characters.</small>
+  </div>
+  <div class="feature">
+   🎞️
+   <strong>Scene Maker</strong>
+   <small>Prepare cinematic scene prompts.</small>
+  </div>
+  <div class="feature">
+   🎙️
+   <strong>Voice Studio</strong>
+   <small>Prepare dialogue and narration.</small>
+  </div>
+ </div>
+</div>
+
+<div class="card hidden" id="results">
+ <h3>🎥 Your Storyboard</h3>
+ <div id="scenes"></div>
+ <button class="secondary" onclick="copyScenes()">Copy Scene Prompts</button>
+</div>
+
+<div class="card">
+ <h3>🚀 Video Generation Engine</h3>
+ <p style="color:#aaa;font-size:13px;line-height:1.6">
+ Your video engine will be connected here. We are building the studio interface first. Actual AI video generation is not connected yet.
+ </p>
+ <div class="status">Engine setup pending</div>
+</div>
+
+<footer>
+ FREEBORN AI STUDIO · BUILT FOR CREATORS
+</footer>
+
+<script>
+let savedScenes=[];
+
+function createScenes(){
+ const idea=document.getElementById("idea").value.trim();
+ if(!idea){
+  alert("Please describe your movie first.");
+  return;
+ }
+
+ const style=document.getElementById("style").value;
+ const format=document.getElementById("format").value;
+
+ const parts=[
+  ["Opening Scene","Establish the world, introduce the main character and set the mood."],
+  ["Main Scene","Show the central action and develop the story with natural dialogue."],
+  ["Final Scene","Build an emotional ending and leave the audience wanting more."]
+ ];
+
+ savedScenes=parts.map((p,i)=>({
+  title:p[0],
+  prompt:`${style}. ${p[1]} Story: ${idea}. Format: ${format}. Maintain consistent characters, clothing and environment.`
+ }));
+
+ document.getElementById("scenes").innerHTML=
+ savedScenes.map((s,i)=>`
+ <div class="scene">
+ <h4>Scene ${i+1}: ${s.title}</h4>
+ <p>${s.prompt}</p>
+ </div>`).join("");
+
+ document.getElementById("results").classList.remove("hidden");
+ document.getElementById("results").scrollIntoView({behavior:"smooth"});
+}
+
+function copyScenes(){
+ const text=savedScenes.map((s,i)=>`Scene ${i+1}: ${s.title}\n${s.prompt}`).join("\n\n");
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(text).then(()=>alert("Scene prompts copied!"));
+ }else{
+  alert("Please use your browser's copy option.");
+ }
+}
+</script>
+
+</body>
+</html>
